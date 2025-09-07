@@ -1,0 +1,543 @@
+
+<style>
+    :root {
+    --bg: #0b0b0f;
+    --card: #0f1321;
+    --card-strong: #1a45ff;
+    --text: #e8ebff;
+    --muted: #9aa3c7;
+    --accent: #2b59ff;
+    --white: #ffffff;
+    --border: #1d2237;
+    --radius: 18px;
+    --container: 1160px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0A0A0A;
+    color: var(--text);
+    font-family: Factor A TRIAL, sans-serif;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.section {
+    padding: 42px 0;
+}
+
+.section--tight {
+    padding: 28px 0;
+}
+
+.headline {
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.headline--xl {
+    font-size: 28px;
+    margin: 0 0 16px;
+}
+
+.headline--lg {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.headline--md {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    background: var(--accent);
+    border: none;
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: .2s transform;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-height: 140px;
+}
+
+.card--strong {
+    background: linear-gradient(180deg, #1232ff 0%, #0e1a5e 80%);
+    border: none;
+    color: #eaf0ff;
+}
+
+.badge {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+}
+
+.chipbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.chip {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.list li {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    color: var(--muted);
+}
+
+.cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+/* FLEX UTILS */
+.flex-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.flex-2 > * {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 280px;
+}
+
+.flex-3 > * {
+    flex: 1 1 calc(33.333% - 11px);
+    min-width: 260px;
+}
+
+.flex-4 > * {
+    flex: 1 1 calc(25% - 12px);
+    min-width: 240px;
+}
+
+.grow {
+    flex: 1 1 320px;
+    min-width: 280px;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    padding: 28px 0 8px;
+    background: #0a0a0e;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand .logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--accent);
+}
+
+.brand b {
+    color: #6ab7ff;
+}
+
+.hero-cards .card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cards .card img {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 92px;
+    opacity: .9;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+}
+
+/* KPI */
+.kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    min-width: 260px;
+}
+
+.kpi-num {
+    font-weight: 800;
+    color: #8da6ff;
+    margin-right: 8px;
+}
+
+/* Subscribe */
+.subscribe {
+    background: #0a0d18;
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+    .headline--xl {
+        font-size: 36px;
+    }
+
+    .headline--lg {
+        font-size: 26px;
+    }
+
+    .headline--md {
+        font-size: 20px;
+    }
+}
+</style>
+
+<!-- ================= HERO / ШАПКА ================= -->
+<section class="hero">
+    <div class="container">
+
+        <div class="flex-row">
+            <div class="grow">
+                <h1 class="headline headline--xl">Внедрение <b>Битрикс24</b></h1>
+                <p class="muted">Настраиваем CRM, онлайн‑офис, задачи, CoPilot, сайты и интернет‑магазины под ваш бизнес.</p>
+                <div style="margin-top:10px">
+                    <a href="#contact" class="btn">Оставить заявку</a>
+                </div>
+            </div>
+
+            <!-- Карточки Hero (только flex) -->
+            <div class="hero-cards flex-row flex-2" style="flex:1 1 520px">
+                <article class="card card--strong">
+                    <div class="badge">CRM</div>
+                    <h3 class="headline--md">Современная CRM</h3>
+                    <p class="muted">Лиды, сделки, аналитика и автоворонки.</p>
+                    <img src="https://cdn.jsdelivr.net/gh/alohe/placeholder/3d/3d-1.png" alt="CRM иллюстрация">
+                </article>
+                <article class="card">
+                    <div class="badge">Задачи</div>
+                    <h3 class="headline--md">Задачи и проекты</h3>
+                    <p class="muted">Kanban, контроль сроков и ресурсов.</p>
+                    <img src="https://cdn.jsdelivr.net/gh/alohe/placeholder/3d/3d-2.png" alt="Задачи иллюстрация">
+                </article>
+                <article class="card">
+                    <div class="badge">CoPilot</div>
+                    <h3 class="headline--md">Ваш ИИ‑помощник</h3>
+                    <p class="muted">Резюме писем, идеи и ответы.</p>
+                    <img src="https://cdn.jsdelivr.net/gh/alohe/placeholder/3d/3d-3.png" alt="AI иллюстрация">
+                </article>
+                <article class="card">
+                    <div class="badge">Сайты</div>
+                    <h3 class="headline--md">Сайты и лендинги</h3>
+                    <p class="muted">Формы, виджеты и интеграции.</p>
+                    <img src="https://cdn.jsdelivr.net/gh/alohe/placeholder/3d/3d-4.png" alt="Сайты иллюстрация">
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ОНЛАЙН-ОФИС ================= -->
+<section id="office" class="section">
+    <div class="container">
+        <div class="center" style="flex-direction:column;text-align:center">
+            <span class="pill">Онлайн‑офис для совместной работы</span>
+            <h2 class="headline headline--lg" style="margin-top:10px">Объединяем людей, процессы и документы</h2>
+            <p class="muted" style="max-width:720px">Чаты, звонки, календари, Диск, электронные документы и база знаний — всё в одном месте.</p>
+        </div>
+        <div class="flex-row flex-3" style="margin-top:18px">
+            <div class="kpi">
+                <div><span class="kpi-num">01</span><b>Работайте в одном окне</b></div>
+                <div class="divider"></div>
+                <p class="muted">Коммуникации, файлы и задачи — без переключений.</p>
+            </div>
+            <div class="kpi">
+                <div><span class="kpi-num">02</span><b>Делитесь и согласовывайте</b></div>
+                <div class="divider"></div>
+                <p class="muted">Документы, версии и ролевой доступ.</p>
+            </div>
+            <div class="kpi">
+                <div><span class="kpi-num">03</span><b>Знания под рукой</b></div>
+                <div class="divider"></div>
+                <p class="muted">База знаний и внутренние порталы.</p>
+            </div>
+        </div>
+        <div class="cta-wrap">
+            <a href="#contact" class="btn">Оставить заявку</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CRM ================= -->
+<section id="crm" class="section" style="background:#0a0d18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+        <h2 class="headline headline--lg">Современная CRM, в которой есть всё</h2>
+        <p class="muted">Воронки, телефония, автоматизация коммуникаций, отчёты и аналитика.</p>
+        <div class="flex-row flex-3" style="margin-top:16px">
+            <div class="card card--strong">
+                <div class="badge">Автоворонки</div>
+                <h3 class="headline--md">Автоматизация продаж</h3>
+                <p class="muted">Роботы, триггеры и сценарии ускоряют сделки.</p>
+            </div>
+            <div class="card">
+                <div class="badge">Клиенты</div>
+                <h3 class="headline--md">Клиентская база</h3>
+                <p class="muted">История контактов, сегменты и коммуникации.</p>
+            </div>
+            <div class="card">
+                <div class="badge">Аналитика</div>
+                <h3 class="headline--md">Отчёты и показатели</h3>
+                <p class="muted">Конверсия воронки и KPI по менеджерам.</p>
+            </div>
+        </div>
+        <div class="chipbar">
+            <span class="chip">Воронки</span>
+            <span class="chip">Телефония</span>
+            <span class="chip">Триггеры</span>
+            <span class="chip">Омниканал</span>
+            <span class="chip">Сквозная аналитика</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ЗАДАЧИ И ПРОЕКТЫ ================= -->
+<section id="tasks" class="section">
+    <div class="container">
+        <h2 class="headline headline--lg">Задачи и проекты</h2>
+        <p class="muted">Планируйте работу, управляйте сроками и загрузкой, контролируйте результат.</p>
+        <div class="flex-row flex-3" style="margin-top:16px">
+            <div class="card">
+                <div class="badge">Kanban/Списки</div>
+                <h3 class="headline--md">Постановка и контроль</h3>
+                <ul class="list">
+                    <li>• Чек‑листы и подзадачи</li>
+                    <li>• Шаблоны и повторяемые задачи</li>
+                    <li>• Сроки и напоминания</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="badge">Планирование</div>
+                <h3 class="headline--md">Ресурсы и сроки</h3>
+                <ul class="list">
+                    <li>• Диаграмма Ганта</li>
+                    <li>• Учет времени</li>
+                    <li>• Роли и права</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="badge">Отчётность</div>
+                <h3 class="headline--md">Прозрачность и метрики</h3>
+                <ul class="list">
+                    <li>• Аналитика по проектам</li>
+                    <li>• SLA и дедлайны</li>
+                    <li>• Нагрузки по сотрудникам</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= COPILOT ================= -->
+<section id="copilot" class="section" style="background:#0a0d18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+        <h2 class="headline headline--lg">Ваш личный ИИ‑помощник CoPilot</h2>
+        <p class="muted">Ответы клиентам, генерация текстов, итоги писем и звонков, подсказки по следующему шагу.</p>
+        <div class="flex-row flex-2" style="margin-top:16px">
+            <div class="card card--strong">
+                <div class="badge">Сценарии</div>
+                <h3 class="headline--md">CoPilot там, где вы работаете</h3>
+                <p class="muted">Задачи, CRM, контакт‑центр, почта и чаты — помощник под рукой.</p>
+            </div>
+            <div class="card">
+                <div class="badge">Авто‑резюме</div>
+                <h3 class="headline--md">Отчёты и резюме</h3>
+                <p class="muted">Итоги встреч и звонков, идеи для писем и шаблоны ответов.</p>
+            </div>
+        </div>
+        <div class="chipbar">
+            <span class="chip">Скрипты</span>
+            <span class="chip">Подсказки</span>
+            <span class="chip">Генерация текста</span>
+            <span class="chip">Резюме звонков</span>
+            <span class="chip">Email‑ответы</span>
+        </div>
+        <div class="cta-wrap">
+            <a href="#contact" class="btn">Оставить заявку</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= САЙТЫ И ЛЕНДИНГИ ================= -->
+<section id="sites" class="section">
+    <div class="container">
+        <h2 class="headline headline--lg">Сайты и лендинги — в простом конструкторе</h2>
+    </div>
+    <div class="container">
+        <div class="flex-row flex-3">
+            <div class="kpi">
+                <div><span class="kpi-num">01</span><b>Готовые блоки</b></div>
+                <div class="divider"></div>
+                <p class="muted">Собирайте страницы из библиотек блоков и шаблонов.</p>
+            </div>
+            <div class="kpi">
+                <div><span class="kpi-num">02</span><b>Формы и виджеты</b></div>
+                <div class="divider"></div>
+                <p class="muted">Заявки сразу в CRM, чат‑виджеты и коллтрекинг.</p>
+            </div>
+            <div class="kpi">
+                <div><span class="kpi-num">03</span><b>SEO и аналитика</b></div>
+                <div class="divider"></div>
+                <p class="muted">Метрики, пиксели и быстрая публикация на домене.</p>
+            </div>
+        </div>
+        <div class="chipbar">
+            <span class="chip">Каталоги</span>
+            <span class="chip">Формы</span>
+            <span class="chip">Виджеты</span>
+            <span class="chip">Интеграции</span>
+            <span class="chip">Публикация</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ИНТЕРНЕТ-МАГАЗИН ================= -->
+<section id="shop" class="section" style="background:#0a0d18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+        <h2 class="headline headline--lg">Интернет‑магазин за 120 секунд</h2>
+        <p class="muted">Оплата, доставка и каталог. Синхронизация с CRM — не теряйте продажи.</p>
+        <div class="flex-row flex-3" style="margin-top:16px">
+            <div class="card">
+                <div class="badge">Каталог</div>
+                <h3 class="headline--md">Быстрые карточки</h3>
+                <p class="muted">Импорт товаров, вариации, остатки и цены.</p>
+            </div>
+            <div class="card card--strong">
+                <div class="badge">Оплата</div>
+                <h3 class="headline--md">Оплаты и чеки</h3>
+                <p class="muted">Эквайринг, СБП, онлайн‑чеки и статусы в CRM.</p>
+            </div>
+            <div class="card">
+                <div class="badge">Доставка</div>
+                <h3 class="headline--md">Службы доставки</h3>
+                <p class="muted">Интеграции с перевозчиками и ПВЗ.</p>
+            </div>
+        </div>
+        <div class="chipbar">
+            <span class="chip">Корзина</span>
+            <span class="chip">Оформление</span>
+            <span class="chip">Складской учёт</span>
+            <span class="chip">Интеграции</span>
+            <span class="chip">Лояльность</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA / ПОДПИСКА ================= -->
+<section id="contact" class="subscribe">
+    <div class="container center" style="flex-direction:column;text-align:center">
+        <h3 class="headline headline--md">Нужно ещё больше инструментов?</h3>
+        <p class="muted" style="max-width:740px;margin:8px 0 14px">Попробуйте подписку в Битрикс24 Маркетплейсе — приложения, интеграции и готовые решения для CRM, сайтов, задач и автоматизации.</p>
+        <a class="btn" href="#form">Оформить подписку</a>
+        <p class="note" style="margin-top:10px">Нажимая на кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+    </div>
+</section>
