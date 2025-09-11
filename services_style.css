@@ -1,0 +1,224 @@
+/* Импорт шрифтов */
+
+/* Regular */
+@font-face {
+    font-family: 'Factor A TRIAL';
+    src: url('fonts/Factor A TRIAL/TRIAL_FactorA-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Light */
+@font-face {
+    font-family: 'Factor A TRIAL';
+    src: url('fonts/Factor A TRIAL/TRIAL_FactorA-Light.otf') format('opentype');
+    font-weight: 200;
+    font-style: light;
+    font-display: swap;
+}
+
+/* Bold */
+@font-face {
+    font-family: 'Factor A TRIAL';
+    src: url('fonts/Factor A TRIAL/TRIAL_FactorA-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: bold;
+    font-display: swap;
+}
+
+/* Medium */
+@font-face {
+    font-family: 'Factor A TRIAL';
+    src: url('fonts/Factor A TRIAL/TRIAL_FactorA-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: medium;
+    font-display: swap;
+}
+
+body {
+    color: #ffffff;
+    font-family: "Factor A TRIAL";
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1762px;
+    width: 100%;
+    margin: 80px auto;
+}
+
+.overview-container {
+    display: flex;
+    gap: 10px;
+}
+
+.overview-left-part {
+    display: flex;
+    flex-direction: column;
+    max-width: 1066px;
+    width: auto;
+    gap: 10px;
+}
+
+.overview-left-down-container {
+    display: flex;
+    gap: 10px;
+}
+
+.overview-left-down-left-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 481px;
+}
+
+.overview-left-down-right-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.overview-right-part {
+    display: flex;
+    flex-direction: column;
+}
+
+.overview-right-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.overview-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.overview-cards.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.overview-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 50px;
+    position: relative;
+}
+
+.overview-card.blue {
+    background-color: #1758E1;
+}
+
+.overview-card.white {
+    background-color: #ffffff;
+    border: 5px solid #1758E1;
+    color: #0B0B0B;
+    padding: 47px 0 47px 47px; 
+}
+
+.overview-card.white.mini {
+    max-height: 291px;
+    height: auto;
+}
+
+.overview-card.black {
+    background-color: #0B0B0B;
+}
+
+.overview-card.black.big {
+    max-width: 685px;
+    width: auto;
+} 
+
+.overview-card.blue.wide {
+    display: flex;
+    flex-direction: column;
+    padding: 61px 75px;
+    max-height: 251px;
+    height: auto;
+}
+
+.overview-card-text.blue.wide {
+    font-size: 30px;
+    font-style: light;
+    font-weight: 200;
+    line-height: 120%;
+    margin: 0;
+}
+
+.overview-card-text.blue.wide b {
+    font-style: bold;
+    font-weight: 800;
+}
+
+.overview-card-title {
+    font-style: medium;
+    font-weight: 500;
+    font-size: 80px;
+    margin: 0;
+}
+
+.overview-card-img {
+    max-width: 833px;
+    max-height: 833px;
+    width: 100%;
+    height: 100%;
+}
+
+.features-container {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    border: 5px solid #1758E1;   /* внешний бордер */
+    border-radius: 53px;         /* внешнее скругление */
+    overflow: hidden;            /* чтобы всё подрезалось по радиусу */
+    color: #0B0B0B;
+    font-size: 30px;
+    font-weight: 200;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    position: relative;   /* нужно для ::after */
+    border-radius: 0;     /* убираем, теперь радиус только у контейнера */
+}
+
+/* разделительная линия через псевдоэлемент */
+.feature-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;               /* толщина линии */
+    background: #1758E1;       /* цвет линии */
+}
+
+.feature-card-img {
+    width: 61px;
+    height: 61px;
+}
+
+.feature-card-img.plus {
+    width: 58px;
+    height: 58px;
+}
+
+.future-card-info {
+    margin-left: 50%;
+    display: flex;
+    flex-direction: row;
+}
