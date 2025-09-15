@@ -178,9 +178,9 @@ body {
     margin-top: 80px;
     display: flex;
     flex-direction: column;
-    border: 5px solid #1758E1;   /* внешний бордер */
-    border-radius: 53px;         /* внешнее скругление */
-    overflow: hidden;            /* чтобы всё подрезалось по радиусу */
+    border: 5px solid #1758E1;
+    border-radius: 53px;       
+    overflow: hidden;
     color: #0B0B0B;
     font-size: 30px;
     font-weight: 200;
@@ -189,22 +189,15 @@ body {
 .feature-card {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    gap: 20px;
-    padding: 22px 28px;
-    position: relative;   /* нужно для ::after */
-    border-radius: 0;     /* убираем, теперь радиус только у контейнера */
+    align-items: flex-start;
+    gap: 4%;
+    padding: 5% 2%;
+    border-bottom: 5px solid #1758E1; 
+    border-radius: 0;     
 }
 
-/* разделительная линия через псевдоэлемент */
-.feature-card:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;               /* толщина линии */
-    background: #1758E1;       /* цвет линии */
+.feature-card:last-child {
+    border-bottom: none;
 }
 
 .feature-card-img {
@@ -215,10 +208,125 @@ body {
 .feature-card-img.plus {
     width: 58px;
     height: 58px;
+    align-self: flex-end;
+    transition: transform 0.3s ease;
 }
 
-.future-card-info {
-    margin-left: 50%;
+.feature-card-img.plus:hover {
+    cursor: pointer;
+    transform: translateY(-10px);
+}
+
+.feature-card-info {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 5%;
+    height: auto;
+}
+
+.features-brief-overview-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 535px;
+    width: 100%;
+    flex-grow: 1;
+    flex-shrink: 0;
+
+    /* Анимация контейнера */
+    opacity: 0;
+    max-height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition: 
+        opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        visibility 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(20px);
+}
+
+.features-brief-overview-container.show {
+    opacity: 1;
+    max-height: 800px;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.feature-card-photo {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.feature-card-title {
+    margin: 0;
+    margin-bottom: 2%;
+    font-style: bold;
+    font-weight: 800;
+}
+
+.features-tags-container {
+    margin-top: 10%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3%;
+
+    /* Анимация */
+    opacity: 0;
+    max-height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: 
+        opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        visibility 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.features-tags-container.show {
+    opacity: 1;
+    max-height: 350px;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.features-tags-button {
+    width: auto;
+    max-height: 40px;
+    margin-bottom: 1%;
+    padding: 8px 20px;
+    color:#ffffff;
+    background-color: #1758E1;
+    border-radius: 7px;
+    font-size: 21px;
+}
+
+.stub {
+    /* Растянем на всю строку последний элемент, что бы кнопка могла начаться со следующей строки */
+    width: 100%;
+}
+
+.features-tags-button-more {
+    background-color: #ffffff;
+    color: #1758E1;
+    border: 2px solid #1758FF;
+    border-radius: 11px;
+    font-size: 36px;
+    font-style: light;
+    font-weight: 200;
+    padding: 0 42px;
+    margin-top: 13%;
+    align-self: flex-start;
+}
+
+.features-tags-button-more:hover {
+    cursor: pointer;
+    color: #ffffff;
+    background-color: #1758FF;
+    border: none;
 }
